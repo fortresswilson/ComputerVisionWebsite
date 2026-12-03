@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -13,199 +11,194 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
-
 </head>
-
 
 <body>
 
-
-<!-- NAVIGATION BAR -->
-
-<nav>
-
-    <div class="nav-title">
-        COMPUTER VISION
-    </div>
-
-    <div class="nav-links">
-
-        <a href="{{ url_for('home') }}">
-            Home
-        </a>
-
-        <a href="{{ url_for('module2') }}">
-            Module 2
-        </a>
-
-        <a href="{{ url_for('module3') }}">
-            Module 3
-        </a>
-
-        <a href="{{ url_for('module4') }}">
-              Module 4
-         </a>
-
-    </div>
-
-</nav>
-
-
-<div class="container">
-
-
-    <!-- MAIN HEADER -->
-
     <header>
+        <nav>
+            <div class="logo">
+                COMPUTER VISION
+            </div>
 
-        <p class="eyebrow">
-            COMPUTER VISION COURSEWORK
-        </p>
-
-        <h1>
-            Computer Vision Lab
-        </h1>
-
-        <p>
-            Interactive implementations and experimental
-            results from my Computer Vision coursework.
-        </p>
-
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="{{ url_for('module2') }}">Module 2</a>
+                <a href="{{ url_for('module3') }}">Module 3</a>
+                <a href="{{ url_for('module4') }}">Module 4</a>
+                <a href="{{ url_for('module6') }}">Module 6</a>
+                <a href="{{ url_for('module7') }}">Module 7</a>
+            </div>
+        </nav>
     </header>
 
+    <div class="container">
+
+        <section>
+
+            <h1>Computer Vision Laboratory</h1>
+
+            <p class="secondary-text">
+                CSc 8830 – Computer Vision
+                | Georgia State University
+            </p>
+
+            <p>
+                This website presents the implementation,
+                mathematical analysis, and experimental
+                results of computer vision assignments.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Assignment Modules</h2>
+
+            <p class="secondary-text">
+                Select a module to view its implementation,
+                calculations and experimental results.
+            </p>
+
+            <div class="module-grid">
+
+                <!-- MODULE 2 -->
+
+                <a class="module-card"
+                   href="{{ url_for('module2') }}">
+
+                    <span class="module-number">
+                        MODULE 02
+                    </span>
+
+                    <h3>
+                        Camera Measurement System
+                    </h3>
+
+                    <p>
+                        Camera calibration, perspective projection,
+                        real-world object measurement and error
+                        analysis.
+                    </p>
+
+                    <span class="open-module">
+                        Open Module →
+                    </span>
+
+                </a>
 
 
-    <!-- MODULES -->
+                <!-- MODULE 3 -->
 
-    <section>
+                <a class="module-card"
+                   href="{{ url_for('module3') }}">
 
-        <h2>Assignment Modules</h2>
+                    <span class="module-number">
+                        MODULE 03
+                    </span>
 
-        <p class="secondary-text">
+                    <h3>
+                        Image Filtering
+                    </h3>
 
-            Select a module to view its implementation,
-            calculations and experimental results.
+                    <p>
+                        Image filtering in the spatial and Fourier
+                        frequency domains, and comparison of results.
+                    </p>
 
-        </p>
+                    <span class="open-module">
+                        Open Module →
+                    </span>
 
-
-        <div class="module-grid">
-
-
-            <!-- MODULE 2 -->
-
-            <a class="module-card"
-               href="{{ url_for('module2') }}">
-
-                <span class="module-number">
-                    MODULE 02
-                </span>
-
-                <h3>
-                    Camera Measurement System
-                </h3>
-
-                <p>
-
-                    Camera calibration, perspective projection,
-                    real-world object measurement and error
-                    analysis.
-
-                </p>
-
-                <span class="open-module">
-                    Open Module →
-                </span>
-
-            </a>
+                </a>
 
 
+                <!-- MODULE 4 -->
 
-            <!-- MODULE 3 -->
+                <a class="module-card"
+                   href="{{ url_for('module4') }}">
 
-            <a class="module-card"
-               href="{{ url_for('module3') }}">
+                    <span class="module-number">
+                        MODULE 04
+                    </span>
 
-                <span class="module-number">
-                    MODULE 03
-                </span>
+                    <h3>
+                        Human Boundary Detection
+                    </h3>
 
-                <h3>
-                    Module 3
-                </h3>
+                    <p>
+                        Human boundary detection in RGB and thermal
+                        images using classical computer vision
+                        and comparison with SAM2.
+                    </p>
 
-                <p>
+                    <span class="open-module">
+                        Open Module →
+                    </span>
 
-                    Image filtering in the spatial and Fourier
-                    frequency domains, and comparison of results.
-
-                </p>
-
-                <span class="open-module">
-                    Open Module →
-                </span>
-
-            </a>
-          
-            <!-- MODULE 4 -->
-
-<a class="module-card"
-   href="{{ url_for('module4') }}">
-
-    <span class="module-number">
-        MODULE 04
-    </span>
-
-    <h3>
-        Human Boundary Detection
-    </h3>
-
-    <p>
-        Human boundary detection in RGB and thermal images
-        using classical computer vision and comparison with SAM2.
-    </p>
-
-    <span class="open-module">
-        Open Module →
-    </span>
-
-</a>
-<!-- MODULE 6 -->
-<a class="module-card"
-   href="{{ url_for('module6') }}">
-
-    <span class="module-number">
-        MODULE 06
-    </span>
-
-    <h3>
-        Motion & Structure from Motion
-    </h3>
-
-    <p>
-        Optical flow, motion tracking, and structure from motion
-        using video and multiple viewpoints.
-    </p>
-
-    <span class="open-module">
-        Open Module →
-    </span>
-
-</a>
-        </div>
-
-    </section>
+                </a>
 
 
-</div>
+                <!-- MODULE 6 -->
+
+                <a class="module-card"
+                   href="{{ url_for('module6') }}">
+
+                    <span class="module-number">
+                        MODULE 06
+                    </span>
+
+                    <h3>
+                        Motion &amp; Structure from Motion
+                    </h3>
+
+                    <p>
+                        Optical flow, motion tracking, and
+                        structure from motion using video
+                        and multiple viewpoints.
+                    </p>
+
+                    <span class="open-module">
+                        Open Module →
+                    </span>
+
+                </a>
 
 
-<footer>
+                <!-- MODULE 7 -->
 
-    Computer Vision Coursework
+                <a class="module-card"
+                   href="{{ url_for('module7') }}">
 
-</footer>
+                    <span class="module-number">
+                        MODULE 07
+                    </span>
 
+                    <h3>
+                        Stereo Vision &amp; 3D Measurement
+                    </h3>
+
+                    <p>
+                        Calibrated stereo, depth estimation,
+                        object-size measurement and room
+                        dimension estimation.
+                    </p>
+
+                    <span class="open-module">
+                        Open Module →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        Computer Vision Coursework
+    </footer>
 
 </body>
 

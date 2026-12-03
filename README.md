@@ -123,3 +123,47 @@ python3 app.py
 Then open:
 
 `http://127.0.0.1:5000/module6`
+## Module 7 – Calibrated Stereo and Room Measurement
+
+### Part A: Stereo Reconstruction
+
+Run:
+
+```bash
+python3 module7_stereo.py
+```
+
+The program estimates camera positions, stereo baseline,
+object depth, paper dimensions and measurement errors.
+
+### Part B: Room Dimension Estimation
+
+Run:
+
+```bash
+python3 module7_room.py
+```
+
+The program extracts two video frames at 10.5 and
+12.0 seconds, estimates camera positions and reconstructs
+selected ceiling points.
+
+The ceiling tile dimensions are assumed to be
+0.6096 × 0.6096 meters.
+
+The experimental triangulation results contain measurement
+errors and do not represent the entire room dimensions.
+
+### View Results
+
+Run the Flask application:
+
+```bash
+python3 app.py
+```
+
+Open http://127.0.0.1:5000/module7
+
+Generated images are available in static/module7_results/.
+The room video must be available locally at
+static/videos/module7_room.mov.

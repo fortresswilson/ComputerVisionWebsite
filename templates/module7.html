@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7 - Stereo Vision</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<section>
+    <h2>Part B: Room Dimension Estimation</h2>
+
+    <p>
+        Two frames were extracted from the room video
+        at 10.5 and 12.0 seconds. Ceiling tiles were
+        used as reference objects, assuming standard
+        dimensions of 0.6096 × 0.6096 meters.
+    </p>
+
+    <h3>Frame 1</h3>
+    <img src="{{ url_for('static', filename='module7_results/room_frame1_result.jpg') }}"
+         style="width: 100%;">
+
+    <h3>Frame 2</h3>
+    <img src="{{ url_for('static', filename='module7_results/room_frame2_result.jpg') }}"
+         style="width: 100%;">
+
+    <h3>Experimental Results</h3>
+
+    <p>Estimated camera baseline: 0.075 m.</p>
+    <p>Camera 1 distance from ceiling: 0.961 m.</p>
+    <p>Camera 2 distance from ceiling: 0.931 m.</p>
+
+    <h3>Reference-Based Dimensions</h3>
+
+    <p>Expected selected ceiling width: 1.2192 m (4 ft).</p>
+    <p>Expected selected ceiling length: 0.6096 m (2 ft).</p>
+
+    <h3>Error Analysis and Limitations</h3>
+
+    <p>
+        Stereo triangulation produced distances of
+        0.138 m, 0.020 m, 0.136 m and 0.023 m.
+        These measurements were unreliable due to
+        inconsistent point correspondence and
+        potential camera calibration errors.
+        The reference-based dimensions are approximate
+        and depend on the assumed ceiling tile size.
+        They represent the selected ceiling region,
+        not the entire room.
+    </p>
+</section>
+<body>
+
+<div class="container">
+
+    <a href="/">← Back to Home</a>
+
+    <h1>Module 7 – Stereo Vision and 3D Measurement</h1>
+
+    <h2>Question 1: Calibrated Stereo</h2>
+
+    <p>
+        This experiment estimates the depth, width and length
+        of a rectangular sheet of paper using stereo images,
+        approximate camera calibration and 3D triangulation.
+    </p>
+
+    <h2>Camera Parameters</h2>
+
+    <ul>
+        <li>Camera: iPhone 17 Pro Max</li>
+        <li>Focal length: 6.765 mm</li>
+        <li>35 mm equivalent focal length: 24 mm</li>
+        <li>Image resolution: 4284 × 5712 pixels</li>
+        <li>Reference card: 8.56 × 5.398 cm</li>
+        <li>Estimated baseline: 6.60 cm</li>
+    </ul>
+
+    <h2>Stereo Image Correspondence</h2>
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 250px;">
+            <h3>Left Image</h3>
+            <img src="{{ url_for('static', filename='module7_results/module7_left_result.jpg') }}"
+                 style="width: 100%;" alt="Left stereo result">
+        </div>
+
+        <div style="flex: 1; min-width: 250px;">
+            <h3>Right Image</h3>
+            <img src="{{ url_for('static', filename='module7_results/module7_right_result.jpg') }}"
+                 style="width: 100%;" alt="Right stereo result">
+        </div>
+
+    </div>
+
+    <p>
+        Green boundaries represent the paper, blue boundaries
+        represent the reference card, and red points represent
+        corresponding paper corners.
+    </p>
+
+    <h2>Mathematical Method</h2>
+
+    <p>Camera projection matrix: P = K[R | t]</p>
+
+    <p>Camera center: C = -Rᵀt</p>
+
+    <p>Stereo baseline: B = ||C₂ - C₁||</p>
+
+    <p>
+        Corresponding points are triangulated using the two
+        projection matrices to recover their 3D coordinates.
+        The depth is obtained from the reconstructed points
+        in the left camera coordinate system.
+    </p>
+
+    <p>
+        Width = (||P₂ - P₁|| + ||P₃ - P₄||) / 2
+    </p>
+
+    <p>
+        Length = (||P₄ - P₁|| + ||P₃ - P₂||) / 2
+    </p>
+
+    <h2>Experimental Results</h2>
+
+    <table border="1" cellpadding="12"
+           style="width: 100%; border-collapse: collapse;">
+
+        <tr>
+            <th>Parameter</th>
+            <th>Estimated Value</th>
+        </tr>
+
+        <tr>
+            <td>Depth (Z)</td>
+            <td>35.41 cm</td>
+        </tr>
+
+        <tr>
+            <td>Stereo baseline</td>
+            <td>6.60 cm</td>
+        </tr>
+
+        <tr>
+            <td>Paper width</td>
+            <td>24.12 cm</td>
+        </tr>
+
+        <tr>
+            <td>Paper length</td>
+            <td>32.08 cm</td>
+        </tr>
+
+        <tr>
+            <td>Width error (US Letter reference)</td>
+            <td>11.71%</td>
+        </tr>
+
+        <tr>
+            <td>Length error (US Letter reference)</td>
+            <td>14.83%</td>
+        </tr>
+
+    </table>
+
+    <h2>Conclusion and Limitations</h2>
+
+    <p>
+        Stereo triangulation was used to estimate object depth
+        and physical dimensions. Measurement errors may result
+        from approximate EXIF-based camera calibration,
+        handheld camera movement, manual corner selection
+        and unmodeled lens distortion. The paper dimensions
+        were compared against an assumed US Letter reference.
+        Further calibration is required to improve accuracy.
+    </p>
+
+</div>
+
+</body>
+</html>

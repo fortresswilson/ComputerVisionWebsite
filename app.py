@@ -469,7 +469,12 @@ def module6():
     return render_template("module6.html")
 
 # RUN APPLICATION
-
+   
+    # MODULE 7 PAGE
+@app.route("/module7")
+def module7():
+    return render_template("module7.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
+ 
